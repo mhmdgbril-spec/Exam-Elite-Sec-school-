@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار القدرات التجريبي - مدرسة النخبة العلمية الثانوية الأهلية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+        
+        * {
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .timer-warning {
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .option-hover:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+        
+        .btn-3d {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-3d:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .progress-dot {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    
+    <!-- Login Page -->
+    <div id="loginPage" class="container mx-auto px-4 py-8">
+        <div class="max-w-2xl mx-auto bg-white rounded-2xl shadow-2xl overflow-hidden">
+            <!-- Header with School Logo -->
+            <div class="bg-gradient-to-r from-[#00AEEF] to-[#81BD41] text-white p-8 text-center">
+                <div class="w-32 h-32 bg-white rounded-2xl mx-auto mb-4 flex items-center justify-center p-2 shadow-2xl">
+                    <img src="https://i.imgur.com/1zUnV3k.png" alt="شعار المدرسة" class="w-full h-full object-contain">
+                </div>
+                <h1 class="text-3xl font-bold mb-2">مدرسة النخبة العلمية الثانوية الأهلية</h1>
+                <p class="text-xl opacity-90">اختبار القدرات التجريبي</p>
+                
+                <!-- Visitor Counter -->
+                <div class="mt-6 bg-white/20 backdrop-blur-sm rounded-lg p-4 inline-block border-2 border-white/30 shadow-lg">
+                    <div class="flex items-center justify-center gap-2 mb-2">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+                        </svg>
+                        <span class="text-lg font-semibold">عدد الزوار</span>
+                    </div>
+                    <div class="text-4xl font-bold" id="visitorCount">0</div>
+                </div>
+            </div>
+            
+            <!-- Login Form -->
+            <div class="p-8">
+                <div class="mb-6">
+                    <div class="bg-gradient-to-br from-[#00AEEF]/10 to-[#81BD41]/10 border-r-4 border-[#00AEEF] p-4 rounded-lg shadow-md">
+                        <p class="text-gray-700 font-semibold">تعليمات الاختبار:</p>
+                        <ul class="list-disc list-inside text-gray-600 mt-2 space-y-1">
+                            <li>عدد الأسئلة: 60 سؤال</li>
+                            <li>مدة الاختبار: 30 دقيقة</li>
+                            <li>يجب الإجابة على جميع الأسئلة</li>
+                            <li>لا يمكن العودة بعد انتهاء الوقت</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <form id="loginForm" class="space-y-6">
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">الاسم الكامل</label>
+                        <input type="text" id="studentName" required 
+                               class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-[#00AEEF] focus:outline-none transition-all"
+                               placeholder="أدخل اسمك الكامل">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">رقم الهوية</label>
+                        <input type="text" id="studentId" required pattern="[0-9]{10}"
+                               class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-[#00AEEF] focus:outline-none transition-all"
+                               placeholder="أدخل رقم الهوية (10 أرقام)">
+                    </div>
+                    
+                    <button type="submit" 
+                            class="w-full bg-gradient-to-r from-[#00AEEF] to-[#81BD41] text-white py-4 rounded-lg font-bold text-lg hover:opacity-90 transition-all transform hover:scale-105 shadow-lg">
+                        بدء الاختبار
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Designer Credit -->
+        <div class="mt-6 text-center">
+            <div class="inline-block bg-white rounded-lg shadow-lg px-8 py-4 border-2 border-[#00AEEF]">
+                <p class="text-gray-700 font-semibold text-lg">
+                    <span class="text-[#00AEEF]">تصميم:</span> م. محمد جبريل
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Exam Page -->
+    <div id="examPage" class="hidden container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="bg-white rounded-lg shadow-md p-3 mb-6 sticky top-2 z-10">
+            <div class="flex justify-between items-center flex-wrap gap-3">
+                <div class="flex-1">
+                    <h2 class="text-base font-bold text-gray-800">اختبار القدرات التجريبي</h2>
+                    <p class="text-xs text-gray-600" id="studentInfo"></p>
+                </div>
+                <div id="timer" class="text-lg font-bold text-[#00AEEF] bg-gradient-to-br from-[#00AEEF]/10 to-[#81BD41]/10 px-4 py-2 rounded-lg border-2 border-[#00AEEF]/30">
+                    30:00
+                </div>
+            </div>
+            <div class="mt-3">
+                <div class="flex justify-between text-xs text-gray-600 mb-2">
+                    <span>السؤال: <span id="currentQuestion" class="font-bold text-[#00AEEF]">1</span> من 60</span>
+                    <span>المتبقي: <span id="remainingQuestions" class="font-bold text-[#81BD41]">60</span></span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2">
+                    <div id="progressBar" class="bg-gradient-to-r from-[#00AEEF] to-[#81BD41] h-2 rounded-full transition-all" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Single Question Display -->
+        <div class="bg-white rounded-2xl shadow-2xl p-6 md:p-10 border-t-4 border-[#00AEEF]">
+            <div id="questionContainer" class="mb-6"></div>
+            
+            <!-- Navigation Buttons -->
+            <div class="mt-10 pt-6 border-t-2 border-gray-200">
+                <!-- Progress Dots -->
+                <div class="text-center mb-6">
+                    <p class="text-sm text-gray-600 mb-3 font-semibold">تقدم الإجابات:</p>
+                    <div class="flex gap-1 justify-center flex-wrap" id="progressDots">
+                        <!-- Dots will be generated by JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- Buttons -->
+                <div class="flex justify-between items-center gap-4">
+                    <button id="prevBtn" onclick="previousQuestion()" 
+                            class="btn-3d bg-gradient-to-r from-gray-500 to-gray-600 text-white px-10 py-4 rounded-xl font-bold text-lg hover:from-gray-600 hover:to-gray-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                        </svg>
+                        السابق
+                    </button>
+                    
+                    <div class="text-center">
+                        <p class="text-sm text-gray-500 mb-1">اختر إجابة للمتابعة</p>
+                        <div class="w-12 h-1 bg-gradient-to-r from-blue-400 to-indigo-500 rounded-full mx-auto"></div>
+                    </div>
+                    
+                    <button id="nextBtn" onclick="nextQuestion()" disabled
+                            class="btn-3d bg-gradient-to-r from-[#00AEEF] to-[#81BD41] text-white px-10 py-4 rounded-xl font-bold text-lg hover:opacity-90 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center gap-2">
+                        التالي
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+                        </svg>
+                    </button>
+                    
+                    <button id="submitBtn" onclick="submitExam()" 
+                            class="hidden btn-3d bg-gradient-to-r from-[#81BD41] to-green-600 text-white px-10 py-4 rounded-xl font-bold text-lg hover:opacity-90 transition-all flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                        </svg>
+                        تسليم الاختبار
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Page -->
+    <div id="resultsPage" class="hidden container mx-auto px-4 py-8">
+        <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-2xl overflow-hidden">
+            <!-- Results Header -->
+            <div class="bg-gradient-to-r from-[#00AEEF] to-[#81BD41] text-white p-8 text-center">
+                <div class="w-32 h-32 bg-white rounded-2xl mx-auto mb-4 flex items-center justify-center p-2 shadow-2xl">
+                    <img src="https://i.imgur.com/1zUnV3k.png" alt="شعار المدرسة" class="w-full h-full object-contain">
+                </div>
+                <h1 class="text-3xl font-bold mb-2">تم تسليم الاختبار بنجاح!</h1>
+                <p class="text-xl opacity-90">النتيجة النهائية</p>
+            </div>
+            
+            <!-- Score Summary -->
+            <div class="p-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                    <div class="bg-green-50 p-6 rounded-lg text-center border-2 border-green-200">
+                        <p class="text-gray-600 mb-2">الإجابات الصحيحة</p>
+                        <p class="text-4xl font-bold text-green-600" id="correctCount">0</p>
+                    </div>
+                    <div class="bg-red-50 p-6 rounded-lg text-center border-2 border-red-200">
+                        <p class="text-gray-600 mb-2">الإجابات الخاطئة</p>
+                        <p class="text-4xl font-bold text-red-600" id="wrongCount">0</p>
+                    </div>
+                    <div class="bg-blue-50 p-6 rounded-lg text-center border-2 border-blue-200">
+                        <p class="text-gray-600 mb-2">النسبة المئوية</p>
+                        <p class="text-4xl font-bold text-blue-600" id="percentage">0%</p>
+                    </div>
+                </div>
+
+                <!-- Wrong Answers Section -->
+                <div id="wrongAnswersSection" class="hidden">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 pb-2 border-b-2 border-red-500">الأسئلة التي أخطأت فيها:</h3>
+                    <div id="wrongAnswersContainer" class="space-y-4"></div>
+                </div>
+
+                <!-- Perfect Score Message -->
+                <div id="perfectScoreMessage" class="hidden text-center py-8">
+                    <div class="text-6xl mb-4">🎉</div>
+                    <h3 class="text-2xl font-bold text-green-600">مبروك! أجبت على جميع الأسئلة بشكل صحيح</h3>
+                </div>
+
+                <button onclick="restartExam()" 
+                        class="w-full mt-8 bg-gradient-to-r from-[#00AEEF] to-[#81BD41] text-white py-4 rounded-lg font-bold text-lg hover:opacity-90 transition-all shadow-lg">
+                    إعادة الاختبار
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Questions Database
+        const questions = [
+            {q: "Steps, activities and procedures to be done to reach an objective or an output can be called:", options: ["problem definition", "problem", "problem solving"], answer: 2},
+            {q: "Problem-solving includes many terminologies, the terminology that expresses the Preparation of a cup juice is:", options: ["Flowchart", "algorithm", "problem"], answer: 1},
+            {q: "On drawing flowcharts we use:", options: ["standard symbols and lines", "all geometric figures", "one geometric figure"], answer: 0},
+            {q: "A diagrammatic representation that depends on drawing some standard symbols to clarify the order of procedures to solve a problem can be called:", options: ["Flowchart", "algorithm", "problem"], answer: 0},
+            {q: "You can produce Windows applications or Web applications by using:", options: ["VB.Net programming language", "Objects in computer memory", "Properties and events"], answer: 0},
+            {q: "Libraries, Compilers and Environment of runtime of applications are the most important components of:", options: ["Object Oriented", "Event Driven", ".Net Framework"], answer: 2},
+            {q: "The used property in showing a certain Text on the title bar of a Form is:", options: ["Name", "Text", "FormBorderStyle"], answer: 1},
+            {q: "Property .... Controls whether to show or hide the form window minimize box:", options: ["MinimizeBox", "Name", "FormBorderStyle"], answer: 0},
+            {q: "The style of the form window border is done through the property:", options: ["Name", "Text", "FormBorderStyle"], answer: 2},
+            {q: "Which property controls the background color of a form?", options: ["BackColor", "ForeColor", "Color"], answer: 0},
+            {q: "What is the default event for a Button control?", options: ["Click", "Load", "Change"], answer: 0},
+            {q: "Which control is used to display text that users cannot edit?", options: ["Label", "TextBox", "Button"], answer: 0},
+            {q: "The property used to make a form appear in the center of the screen is:", options: ["StartPosition", "Location", "CenterScreen"], answer: 0},
+            {q: "Which data type is used to store whole numbers?", options: ["Integer", "String", "Boolean"], answer: 0},
+            {q: "What keyword is used to declare a variable in VB.NET?", options: ["Dim", "Var", "Let"], answer: 0},
+            {q: "Which operator is used for string concatenation in VB.NET?", options: ["&", "+", "*"], answer: 0},
+            {q: "The property that determines if a control is visible or not is:", options: ["Visible", "Enabled", "Show"], answer: 0},
+            {q: "What is the extension of a VB.NET source code file?", options: [".vb", ".cs", ".cpp"], answer: 0},
+            {q: "Which statement is used to make decisions in VB.NET?", options: ["If...Then", "For", "While"], answer: 0},
+            {q: "The property that sets the size of a control is:", options: ["Size", "Width", "Height"], answer: 0},
+            {q: "What does IDE stand for?", options: ["Integrated Development Environment", "Internal Data Entry", "Internet Development Engine"], answer: 0},
+            {q: "Which loop is used when you know exactly how many times to repeat?", options: ["For...Next", "While", "Do...Loop"], answer: 0},
+            {q: "The property used to disable a control is:", options: ["Enabled", "Disabled", "Active"], answer: 0},
+            {q: "What is the purpose of MessageBox.Show()?", options: ["Display a message", "Close a form", "Open a file"], answer: 0},
+            {q: "Which property controls the font of text in a control?", options: ["Font", "Text", "FontStyle"], answer: 0},
+            {q: "The keyword to exit a loop prematurely is:", options: ["Exit", "Break", "Stop"], answer: 0},
+            {q: "What is the default value of a Boolean variable?", options: ["False", "True", "0"], answer: 0},
+            {q: "Which control allows users to select from a dropdown list?", options: ["ComboBox", "ListBox", "TextBox"], answer: 0},
+            {q: "The property that sets the text displayed in a TextBox is:", options: ["Text", "Value", "Content"], answer: 0},
+            {q: "What does OOP stand for?", options: ["Object Oriented Programming", "Only One Program", "Output Oriented Process"], answer: 0},
+            {q: "Which event occurs when a form is first loaded?", options: ["Load", "Click", "Start"], answer: 0},
+            {q: "The property that sets the maximum length of text in a TextBox is:", options: ["MaxLength", "Length", "Size"], answer: 0},
+            {q: "What is the purpose of a constructor in a class?", options: ["Initialize objects", "Destroy objects", "Display objects"], answer: 0},
+            {q: "Which keyword is used to inherit from a base class?", options: ["Inherits", "Extends", "Derives"], answer: 0},
+            {q: "The property that determines the position of a control is:", options: ["Location", "Position", "Place"], answer: 0},
+            {q: "What is the purpose of Try...Catch block?", options: ["Error handling", "Loop control", "Decision making"], answer: 0},
+            {q: "Which control is used to group related radio buttons?", options: ["GroupBox", "Panel", "Container"], answer: 0},
+            {q: "The method used to close a form is:", options: ["Close()", "Exit()", "End()"], answer: 0},
+            {q: "What is the default access modifier for class members?", options: ["Private", "Public", "Protected"], answer: 0},
+            {q: "Which property controls the order of tab navigation?", options: ["TabIndex", "TabOrder", "Index"], answer: 0},
+            {q: "The keyword used to define a constant is:", options: ["Const", "Final", "Static"], answer: 0},
+            {q: "What is the purpose of a Function in VB.NET?", options: ["Return a value", "Execute code", "Declare variables"], answer: 0},
+            {q: "Which control is used to display multiple lines of text input?", options: ["TextBox with Multiline=True", "Label", "RichTextBox"], answer: 0},
+            {q: "The property that sets the title of a form is:", options: ["Text", "Title", "Caption"], answer: 0},
+            {q: "What does SQL stand for?", options: ["Structured Query Language", "Simple Question Language", "System Quality Level"], answer: 0},
+            {q: "Which statement is used to create a comment in VB.NET?", options: ["' comment", "// comment", "/* comment */"], answer: 0},
+            {q: "The property that makes a TextBox accept only numbers is:", options: ["Custom validation", "NumbersOnly", "Numeric"], answer: 0},
+            {q: "What is the purpose of And operator?", options: ["Logical AND", "Addition", "Concatenation"], answer: 0},
+            {q: "Which control is used to select a date?", options: ["DateTimePicker", "Calendar", "DateBox"], answer: 0},
+            {q: "The keyword to create a new instance of a class is:", options: ["New", "Create", "Instance"], answer: 0},
+            {q: "What is the purpose of a Sub procedure?", options: ["Execute code without returning value", "Return a value", "Declare variables"], answer: 0},
+            {q: "Which property controls the image displayed in a PictureBox?", options: ["Image", "Picture", "Bitmap"], answer: 0},
+            {q: "The method used to add items to a ListBox is:", options: ["Items.Add()", "Add()", "Insert()"], answer: 0},
+            {q: "What is encapsulation in OOP?", options: ["Hiding internal details", "Creating objects", "Inheriting properties"], answer: 0},
+            {q: "Which property determines if a CheckBox is checked?", options: ["Checked", "Selected", "Value"], answer: 0},
+            {q: "The keyword to refer to the current object is:", options: ["Me", "This", "Self"], answer: 0},
+            {q: "What is the purpose of a Module in VB.NET?", options: ["Group related code", "Create objects", "Handle errors"], answer: 0},
+            {q: "Which property sets the default button on a form?", options: ["AcceptButton", "DefaultButton", "MainButton"], answer: 0},
+            {q: "The statement used to select among multiple conditions is:", options: ["Select Case", "Switch", "Choose"], answer: 0},
+            {q: "What is polymorphism in OOP?", options: ["Multiple forms of methods", "Single form", "Data hiding"], answer: 0}
+        ];
+
+        let studentData = {};
+        let examStartTime;
+        let timerInterval;
+        let studentAnswers = new Array(60).fill(null);
+        let timeRemaining = 1800; // 30 minutes in seconds
+        let currentQuestionIndex = 0;
+
+        // Visitor Counter
+        function updateVisitorCount() {
+            let visitors = localStorage.getItem('visitorCount');
+            if (!visitors) {
+                visitors = 0;
+            }
+            visitors = parseInt(visitors) + 1;
+            localStorage.setItem('visitorCount', visitors);
+            document.getElementById('visitorCount').textContent = visitors.toLocaleString('ar-SA');
+        }
+
+        // Initialize visitor count on page load
+        window.addEventListener('load', updateVisitorCount);
+
+        // Login Form Handler
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('studentName').value;
+            const id = document.getElementById('studentId').value;
+            
+            if (name && id) {
+                studentData = { name, id };
+                document.getElementById('studentInfo').textContent = `الطالب: ${name} - رقم الهوية: ${id}`;
+                startExam();
+            }
+        });
+
+        function startExam() {
+            document.getElementById('loginPage').classList.add('hidden');
+            document.getElementById('examPage').classList.remove('hidden');
+            displayCurrentQuestion();
+            startTimer();
+            examStartTime = new Date();
+        }
+
+        function displayCurrentQuestion() {
+            const container = document.getElementById('questionContainer');
+            const q = questions[currentQuestionIndex];
+            const questionNum = currentQuestionIndex + 1;
+            
+            container.innerHTML = `
+                <div class="mb-8">
+                    <div class="bg-gradient-to-r from-[#00AEEF] to-[#81BD41] text-white p-6 rounded-2xl mb-10 shadow-xl">
+                        <h3 class="text-3xl md:text-4xl font-bold flex items-center gap-4">
+                            <span class="bg-white text-[#00AEEF] w-14 h-14 rounded-full flex items-center justify-center text-2xl font-bold shadow-lg">${questionNum}</span>
+                            <span>السؤال ${questionNum} من 60</span>
+                        </h3>
+                    </div>
+                    <div class="bg-gradient-to-br from-[#00AEEF]/10 via-[#81BD41]/10 to-blue-50 p-10 md:p-12 rounded-3xl mb-10 border-2 border-[#00AEEF]/30 shadow-lg">
+                        <p class="text-2xl md:text-3xl font-semibold text-gray-800 leading-relaxed" dir="ltr">${q.q}</p>
+                    </div>
+                    <div class="space-y-5">
+                        ${q.options.map((opt, i) => `
+                            <label class="option-hover flex items-center p-6 md:p-7 rounded-2xl cursor-pointer transition-all
+                                   ${studentAnswers[currentQuestionIndex] === i ? 
+                                   'border-3 border-[#00AEEF] bg-gradient-to-r from-[#00AEEF]/20 to-[#81BD41]/20 backdrop-blur-sm shadow-xl' : 
+                                   'border-2 border-[#00AEEF]/30 bg-gradient-to-r from-[#00AEEF]/10 to-[#81BD41]/10 backdrop-blur-sm hover:border-[#00AEEF]/60 hover:from-[#00AEEF]/15 hover:to-[#81BD41]/15 hover:shadow-lg'}">
+                                <input type="radio" name="currentQ" value="${i}" 
+                                       ${studentAnswers[currentQuestionIndex] === i ? 'checked' : ''}
+                                       onchange="handleAnswer(${i})"
+                                       class="ml-4 w-7 h-7 cursor-pointer accent-[#00AEEF]">
+                                <span class="text-xl md:text-2xl font-medium ${studentAnswers[currentQuestionIndex] === i ? 'text-[#00AEEF] font-bold' : 'text-gray-700'}" dir="ltr">${opt}</span>
+                                ${studentAnswers[currentQuestionIndex] === i ? '<svg class="w-8 h-8 text-[#81BD41] mr-auto" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>' : ''}
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            
+            updateNavigationButtons();
+            updateProgress();
+            updateProgressDots();
+        }
+
+        function handleAnswer(answerIndex) {
+            studentAnswers[currentQuestionIndex] = answerIndex;
+            
+            // Update dot indicator
+            updateProgressDots();
+            
+            // Enable next button
+            document.getElementById('nextBtn').disabled = false;
+            
+            updateProgress();
+        }
+        
+        function updateProgressDots() {
+            const dotsContainer = document.getElementById('progressDots');
+            if (!dotsContainer) return;
+            
+            dotsContainer.innerHTML = '';
+            
+            for (let i = 0; i < 60; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'progress-dot w-2.5 h-2.5 rounded-full';
+                
+                if (studentAnswers[i] !== null) {
+                    dot.className += ' bg-green-500 shadow-md';
+                } else if (i === currentQuestionIndex) {
+                    dot.className += ' bg-blue-500 shadow-md ring-2 ring-blue-300';
+                } else {
+                    dot.className += ' bg-gray-300';
+                }
+                
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        function updateProgress() {
+            const answered = studentAnswers.filter(a => a !== null).length;
+            const remaining = 60 - (currentQuestionIndex + 1);
+            
+            document.getElementById('currentQuestion').textContent = currentQuestionIndex + 1;
+            document.getElementById('remainingQuestions').textContent = remaining;
+            
+            const percentage = ((currentQuestionIndex + 1) / 60) * 100;
+            document.getElementById('progressBar').style.width = percentage + '%';
+        }
+
+        function updateNavigationButtons() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            // Disable previous button on first question
+            prevBtn.disabled = currentQuestionIndex === 0;
+            
+            // Show submit button on last question, hide next button
+            if (currentQuestionIndex === 59) {
+                nextBtn.classList.add('hidden');
+                submitBtn.classList.remove('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+                submitBtn.classList.add('hidden');
+                // Disable next button if no answer selected
+                nextBtn.disabled = studentAnswers[currentQuestionIndex] === null;
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < 59) {
+                currentQuestionIndex++;
+                displayCurrentQuestion();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                displayCurrentQuestion();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function startTimer() {
+            const timerElement = document.getElementById('timer');
+            
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                
+                const minutes = Math.floor(timeRemaining / 60);
+                const seconds = timeRemaining % 60;
+                timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                // Warning when less than 5 minutes
+                if (timeRemaining <= 300 && timeRemaining > 0) {
+                    timerElement.classList.add('timer-warning', 'text-red-600');
+                }
+                
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    alert('انتهى الوقت! سيتم تسليم الاختبار تلقائياً.');
+                    submitExam();
+                }
+            }, 1000);
+        }
+
+        function submitExam() {
+            if (confirm('هل أنت متأكد من تسليم الاختبار؟')) {
+                clearInterval(timerInterval);
+                calculateResults();
+            }
+        }
+
+        function calculateResults() {
+            let correctCount = 0;
+            let wrongAnswers = [];
+            
+            questions.forEach((q, index) => {
+                if (studentAnswers[index] === q.answer) {
+                    correctCount++;
+                } else {
+                    wrongAnswers.push({
+                        questionNumber: index + 1,
+                        question: q.q,
+                        options: q.options,
+                        studentAnswer: studentAnswers[index],
+                        correctAnswer: q.answer
+                    });
+                }
+            });
+            
+            const wrongCount = 60 - correctCount;
+            const percentage = ((correctCount / 60) * 100).toFixed(2);
+            
+            displayResults(correctCount, wrongCount, percentage, wrongAnswers);
+        }
+
+        function displayResults(correct, wrong, percentage, wrongAnswers) {
+            document.getElementById('examPage').classList.add('hidden');
+            document.getElementById('resultsPage').classList.remove('hidden');
+            
+            document.getElementById('correctCount').textContent = correct;
+            document.getElementById('wrongCount').textContent = wrong;
+            document.getElementById('percentage').textContent = percentage + '%';
+            
+            if (wrongAnswers.length === 0) {
+                document.getElementById('perfectScoreMessage').classList.remove('hidden');
+                document.getElementById('wrongAnswersSection').classList.add('hidden');
+            } else {
+                document.getElementById('perfectScoreMessage').classList.add('hidden');
+                document.getElementById('wrongAnswersSection').classList.remove('hidden');
+                
+                const wrongContainer = document.getElementById('wrongAnswersContainer');
+                wrongContainer.innerHTML = '';
+                
+                wrongAnswers.forEach(item => {
+                    const wrongDiv = document.createElement('div');
+                    wrongDiv.className = 'bg-red-50 border-r-4 border-red-500 p-6 rounded-lg';
+                    wrongDiv.innerHTML = `
+                        <h4 class="font-bold text-gray-800 mb-3">السؤال ${item.questionNumber}: ${item.question}</h4>
+                        <div class="space-y-2">
+                            ${item.options.map((opt, i) => {
+                                let className = 'p-2 rounded';
+                                let icon = '';
+                                if (i === item.correctAnswer) {
+                                    className += ' bg-green-200 border-2 border-green-500';
+                                    icon = ' ✓ (الإجابة الصحيحة)';
+                                } else if (i === item.studentAnswer) {
+                                    className += ' bg-red-200 border-2 border-red-500';
+                                    icon = ' ✗ (إجابتك)';
+                                }
+                                return `<div class="${className}">${opt}${icon}</div>`;
+                            }).join('')}
+                            ${item.studentAnswer === null ? '<div class="p-2 bg-gray-200 rounded">لم تجب على هذا السؤال</div>' : ''}
+                        </div>
+                    `;
+                    wrongContainer.appendChild(wrongDiv);
+                });
+            }
+        }
+
+        function restartExam() {
+            studentAnswers = new Array(60).fill(null);
+            timeRemaining = 1800;
+            document.getElementById('resultsPage').classList.add('hidden');
+            document.getElementById('loginPage').classList.remove('hidden');
+            document.getElementById('loginForm').reset();
+        }
+    </script>
+</body>
+</html>
